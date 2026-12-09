@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Vaishuuu ☾</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,400&display=swap" rel="stylesheet">
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #080612;
+  color: #f8f2ff;
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  isolation: isolate;
+}
+
+
+#sky {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 35%, #211638 0%, #100b20 48%, #080612 100%);
+}
+
+
+#stars {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.screen {
+  display: none;
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 30px 22px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.screen.active {
+  display: flex !important;
+  animation: fade 0.8s ease;
+}
+
+.content {
+  width: min(100%, 620px);
+  margin: auto;
+  position: relative;
+  z-index: 2;
+}
+
+h1, h2, .serif {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+}
+
+h1 {
+  font-size: clamp(54px, 11vw, 86px);
+  line-height: .98;
+}
+
+h2 {
+  font-size: clamp(40px, 9vw, 60px);
+  line-height: 1.05;
+}
+
+em {
+  color: #e8d5a6;
+}
+
+p {
+  font-size: 14px;
+  line-height: 2;
+  color: #bcb2d1;
+  font-weight: 300;
+}
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #e8d5a6;
+  margin-bottom: 25px;
+}
+
+.intro {
+  max-width: 440px;
+  margin: 24px auto 32px;
+}
+
+.intro p {
+  margin-bottom: 19px;
+}
+
+.moon {
+  width: 75px;
+  height: 75px;
+  border-radius: 50%;
+  margin: 0 auto 30px;
+  background: radial-gradient(circle at 35% 30%, #fff9dd, #e4d19a 60%, #a58cce);
+  box-shadow: 0 0 55px #c7a8ff35;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.primary {
+  padding: 14px 23px;
+  background: transparent;
+  border: 1px solid #d7c18b70;
+  border-radius: 40px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  transition: .3s;
+}
+
+.primary:hover {
+  background: #fff1c510;
+  border-color: #e8d5a6;
+  transform: translateY(-2px);
+}
+
+.universe {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 38px auto;
+}
+
+.star-card {
+  min-height: 145px;
+  border: 1px solid #d7c9ff25;
+  border-radius: 100px;
+  background: #ffffff05;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  transition: .3s;
+}
+
+.star-card:hover {
+  transform: translateY(-5px);
+  border-color: #e8d5a6;
+  background: #ffffff0b;
+}
+
+.star-icon {
+  font-size: 26px;
+  color: #e8d5a6;
+}
+
+.star-label {
+  font-size: 11px;
+  line-height: 1.7;
+  color: #e1d8f1;
+}
+
+.note {
+  margin: 30px auto;
+  padding: clamp(23px, 6vw, 40px);
+  border: 1px solid #d5c39e35;
+  background: #ffffff05;
+  text-align: left;
+  border-radius: 5px;
+}
+
+.note-label {
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: #e8d5a6;
+  margin-bottom: 25px;
+}
+
+.note p {
+  color: #e0d9ed;
+  line-height: 2.1;
+  margin-bottom: 19px;
+}
+
+.signature {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px;
+  font-style: italic;
+  color: #e8d5a6;
+  margin-top: 23px;
+}
+
+.back {
+  background: none;
+  border: 0;
+  padding: 17px;
+  color: #b6a9cb;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.music-status {
+  font-size: 10px;
+  margin-top: 15px;
+  color: #bcb2d1;
+}
+
+footer {
+  position: fixed;
+  bottom: 12px;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #a89abd50;
+  pointer-events: none;
+  z-index: 5;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+    transform: translateY(9px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media(max-width: 480px) {
+  .universe {
+    gap: 9px;
+  }
+
+  .star-card {
+    min-height: 125px;
+  }
+
+  .screen {
+    padding: 45px 18px;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *, *:before, *:after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+#welcome {
+  padding: 20px 18px;
+}
+
+#welcome .moon {
+  width: 65px;
+  height: 65px;
+  margin-bottom: 20px;
+}
+
+#welcome .eyebrow {
+  margin-bottom: 16px;
+}
+
+#welcome .intro {
+  margin: 18px auto 24px;
+}
+
+@media (max-height: 700px) {
+  #welcome .moon {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 12px;
+  }
+
+  #welcome h1 {
+    font-size: clamp(48px, 9vw, 68px);
+  }
+
+  #welcome .intro {
+    margin: 12px auto 16px;
+  }
+}
+
+/* GLASS BLUR EFFECT */
+
+.star-card,
+.note {
+  background: rgba(15, 10, 30, 0.48) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(220, 205, 255, 0.22);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);
+}
+
+/* Text stays clear */
+.star-label,
+.star-icon,
+.note p,
+.note-label,
+.signature {
+  filter: none;
+}
+
+/* Other buttons */
+.primary {
+  background: rgba(20, 14, 38, 0.38);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+
+/* MOBILE RESPONSIVE + GLASS BLUR FIX */
+
+#sky {
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+}
+
+.intro {
+  width: 100%;
+  max-width: 440px;
+  margin: 22px auto 28px;
+  padding: 18px 20px;
+  border: 1px solid rgba(220, 205, 255, 0.2);
+  border-radius: 18px;
+  background: rgba(15, 10, 30, 0.48);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);
+}
+
+@media (max-width: 600px) {
+
+  .screen,
+  #welcome {
+    width: 100%;
+    min-height: 100svh;
+    padding: 35px 18px 45px;
+  }
+
+  .content {
+    width: 100%;
+    max-width: 440px;
+  }
+
+  h1 {
+    font-size: clamp(48px, 13vw, 68px);
+  }
+
+  h2 {
+    font-size: clamp(38px, 10vw, 52px);
+  }
+
+  .intro {
+    padding: 17px 16px;
+    margin: 20px auto 25px;
+  }
+
+  .intro p {
+    font-size: 13px;
+    line-height: 1.85;
+    overflow-wrap: break-word;
+  }
+
+  .primary {
+    max-width: 100%;
+    padding: 15px 18px;
+    font-size: 9px;
+    line-height: 1.6;
+    white-space: normal;
+  }
+
+  .universe {
+    gap: 10px;
+    margin: 28px auto;
+  }
+
+  .star-card {
+    min-width: 0;
+    min-height: 118px;
+    border-radius: 28px;
+    padding: 14px 8px;
+  }
+
+  .note {
+    padding: 22px 18px;
+    border-radius: 16px;
+    background: rgba(15, 10, 30, 0.52);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+
+  .note p {
+    font-size: 13px;
+    line-height: 1.9;
+    overflow-wrap: anywhere;
+  }
+
+  footer {
+    font-size: 8px;
+    letter-spacing: 1.5px;
+  }
+}
+
+
+</style>
+</head>
+
+<body>
+
+<div id="sky"></div>
+<canvas id="stars"></canvas>
+
+<!-- BACKGROUND MUSIC -->
+<audio id="bgMusic" src="./Thodi Der.mp3" loop preload="auto"></audio>
+
+<!-- WELCOME -->
+<section class="screen active" id="welcome">
+  <div class="content">
+
+    <div class="moon"></div>
+
+    <div class="eyebrow">A little something for you</div>
+
+    <h1>For My<br><em>Vaishuuu.</em></h1>
+
+    <p class="intro">
+      Some feelings are difficult to express in words.
+      So, Satyam made a little universe just for you.
+      A place for memories, heartfelt words and a little apology.
+    </p>
+
+    <button class="primary" onclick="startUniverse()">
+      ENTER OUR LITTLE UNIVERSE ☾
+    </button>
+
+    <p class="music-status" id="musicStatus">
+      A little melody is waiting for you ♡
+    </p>
+
+  </div>
+</section>
+
+<!-- HOME -->
+<section class="screen" id="home">
+  <div class="content">
+
+    <div class="eyebrow">A few little memories</div>
+
+    <h2>Our little<br><em>universe.</em></h2>
+
+    <p class="intro">
+      Some dates, some memories, and a few words that matter.
+    </p>
+
+    <div class="universe">
+
+      <button class="star-card" onclick="go('memory')">
+        <span class="star-icon">✧</span>
+        <span class="star-label">Where it<br>began</span>
+      </button>
+
+      <button class="star-card" onclick="go('talk')">
+        <span class="star-icon">☾</span>
+        <span class="star-label">Our first<br>conversation</span>
+      </button>
+
+      <button class="star-card" onclick="go('understand')">
+        <span class="star-icon">♡</span>
+        <span class="star-label">Something I<br>understand</span>
+      </button>
+
+      <button class="star-card" onclick="go('letter')">
+        <span class="star-icon">✉</span>
+        <span class="star-label">Words from<br>Satyam</span>
+      </button>
+
+    </div>
+
+    <button class="back" onclick="go('welcome')">
+      ← BACK TO THE BEGINNING
+    </button>
+
+  </div>
+</section>
+
+<!-- FIRST MEETING -->
+<section class="screen" id="memory">
+  <div class="content">
+
+    <div class="eyebrow">23 AUGUST 2026 · VIGYAN MELA</div>
+
+    <h2>The first time<br><em>I saw you.</em></h2>
+
+    <div class="intro">
+
+      <p>
+        23rd August. Vigyan Mela.
+        That's where I first saw you.
+      </p>
+
+      <p>
+        We did meet that day and exchanged a few words, but it was mostly a formal conversation. We didn't talk much, just a brief introduction and a few simple exchanges. Still, it was a moment I remember.
+      </p>
+
+      <p>
+       Back then, I had no idea how familiar your name would become to me, how many conversations we'd share, or how many little memories we'd make along the way.
+      </p>
+
+      <p>
+        It's strange, isn't it? Sometimes, the moments that seem so ordinary when they happen become the ones you remember with the biggest smile later.
+      </p>
+
+    </div>
+
+    <button class="primary" onclick="go('home')">
+      BACK TO THE STARS ✧
+    </button>
+
+  </div>
+</section>
+
+<!-- FIRST CONVERSATION -->
+
+<!-- FIRST CONVERSATION -->
+<section class="screen" id="talk">
+  <div class="content">
+
+    <div class="eyebrow">11 SEPTEMBER 2026</div>
+
+    <h2>When we<br><em>finally spoke.</em></h2>
+
+    <div class="intro">
+
+      <p>
+        11th September. The day we had our first
+        conversation over text.
+      </p>
+
+      <p>
+        We'd already met once before at Vigyan Mela,
+        where we exchanged a few formal words.
+        But this time, we actually started talking
+        through messages.
+      </p>
+
+      <p>
+        It was just a simple conversation at first.
+        A few messages, some words exchanged, and
+        slowly, we started getting to know each other.
+      </p>
+
+      <p>
+        I had no idea that those little messages would
+        become the beginning of so many conversations
+        and memories. Looking back, I'm genuinely
+        glad we started talking that day.
+      </p>
+
+    </div>
+
+    <button class="primary" onclick="go('home')">
+      BACK TO THE STARS ✧
+    </button>
+
+  </div>
+</section>
+
+<!-- REALIZATION -->
+<section class="screen" id="understand">
+  <div class="content">
+
+    <div class="eyebrow">Something I realised later</div>
+
+    <h2>I wish I had<br><em>understood.</em></h2>
+
+    <div class="intro">
+
+      <p>
+        When things started feeling different, I thought
+        you were avoiding me. I didn't really understand
+        what was happening on your side, and honestly,
+        I let my overthinking get the better of me.
+      </p>
+
+      <p>
+        I know now that you weren't doing any of it
+        intentionally myyy bacchaawww. You had your own circumstances,
+        and maybe things weren't as simple for you as
+        I thought they were.
+      </p>
+
+      <p>
+        But instead of being patient and trying to
+        understand, I reacted in anger. I said things
+        I shouldn't have said, and I allowed a
+        misunderstanding to turn into an argument.
+      </p>
+
+      <p>
+        I'm genuinely sorryyyyy, Vaishuuu. You didn't
+        deserve to be spoken to that way. I should
+        have listened first, understood your situation,
+        and chosen my words more carefully.
+      </p>
+
+      <p>
+        I can't change how that conversation went,
+        but I can accept where I went wrong.
+        And I truly wish I had handled things better.
+      </p>
+
+    </div>
+
+    <button class="primary" onclick="go('home')">
+      BACK TO THE STARS ✧
+    </button>
+
+  </div>
+</section>
+
+<!-- LETTER FROM SATYAM -->
+<section class="screen" id="letter">
+  <div class="content">
+
+    <div class="eyebrow">An honest note · From Satyam</div>
+
+    <h2>A few words<br><em>from me.</em></h2>
+
+    <div class="note">
+
+      <div class="note-label">A LETTER FOR VAISHUUU</div>
+
+      <p>Hey Vaishuuu,</p>
+
+      <p>
+        I'm genuinely sorry for how I behaved and for
+        the things I said during our argument.
+      </p>
+
+      <p>
+        I understand now that I misunderstood the
+        situation. I thought you were avoiding me,
+        but I should have considered that you might
+        be dealing with things I didn't know about.
+      </p>
+
+      <p>
+        I know that sometimes anger takes over, and
+        in that moment, we end up saying things we
+        don't actually mean. But that doesn't make
+        my words okay. I should have handled
+        everything more calmly.
+      </p>
+
+      <p>
+        I never wanted to hurt you or make you feel
+        bad. I just wish I had understood your
+        situation instead of reacting the way I did.
+      </p>
+
+      <p>
+        I missssssss youuuuuuuuuuuuwww soooooooooowwwwwwwwwwww mucccchhhhhhhh. I loveeeeee youuuuuuuu, Vaishuuu.
+        And I genuinely hope things get better for you.
+      </p>
+
+      <p>
+        You don't have to reply immediately. Take
+        all the time you need. I just wanted you
+        to know that I'm sorryyyyy.
+      </p>
+
+      <p>I loveeeeeeeeeeeeeeeeeeeee  uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu  soooooooooowwwwwwwwwwww muccccccccccchhhhhhhhhhhwwwwwwwwwwwwwww!!
+        i misssssssss moreeeeee thannnnnnnn youuuuuuu thinkkkkkk bacchhhhaaaaa...</p>
+
+      <p>Myy Vaishnaviiiii ♡</p>
+
+      <div class="signature">— Satyam ♡</div>
+
+    </div>
+
+    <button class="primary" onclick="go('ending')">
+      ONE LAST LITTLE THING ☾
+    </button>
+
+    <br>
+
+    <button class="back" onclick="go('home')">
+      ← BACK TO THE STARS
+    </button>
+
+  </div>
+</section>
+
+<!-- ENDING -->
+<section class="screen" id="ending">
+  <div class="content">
+
+    <div class="moon"></div>
+
+    <div class="eyebrow">Before you go</div>
+
+    <h2>Take care,<br><em>my Vaishuuu.</em></h2>
+
+    <div class="intro">
+
+      <p>
+        लगाव है तो शिकायत है वरना तुम कौन , मै कौन !
+      </p>
+
+      <p>
+       Meri baat ko smajhoo hamlog ek saath acche lagte hai alag alag nhi 🥰🤗
+      </p>
+
+    </div>
+
+    <p class="serif" style="font-size:27px;color:#e8d5a6">
+      I miss youuu. ♡
+    </p>
+
+    <br>
+
+    <button class="primary" onclick="go('welcome')">
+      RETURN TO THE BEGINNING
+    </button>
+
+  </div>
+</section>
+
+<footer>MADE WITH LOVE · SATYAM ♡</footer>
+
+<script>
+const bgMusic = document.getElementById('bgMusic');
+const musicStatus = document.getElementById('musicStatus');
+
+// MUSIC
+async function startUniverse() {
+  go('home');
+
+  bgMusic.volume = 0.4;
+
+  try {
+    await bgMusic.play();
+    musicStatus.textContent = 'Playing a little melody for you ♡';
+  } catch (error) {
+    musicStatus.textContent = 'Music could not start. Check the MP3 file ♡';
+    console.error('Music playback error:', error);
+  }
+}
+
+// NAVIGATION
+function go(id) {
+  const target = document.getElementById(id);
+
+  if (!target) {
+    console.error('Screen not found:', id);
+    return;
+  }
+
+  document.querySelectorAll('.screen').forEach(screen => {
+    screen.classList.remove('active');
+    screen.style.display = 'none';
+  });
+
+  target.style.display = 'flex';
+  target.classList.add('active');
+
+  window.scrollTo(0, 0);
+}
+
+// STAR ANIMATION
+const canvas = document.getElementById('stars');
+const ctx = canvas.getContext('2d');
+
+let stars = [];
+
+function resize() {
+  const ratio = window.devicePixelRatio || 1;
+
+  canvas.width = window.innerWidth * ratio;
+  canvas.height = window.innerHeight * ratio;
+
+  canvas.style.width = window.innerWidth + 'px';
+  canvas.style.height = window.innerHeight + 'px';
+
+  ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+  stars = Array.from({ length: 145 }, () => ({
+    x: Math.random() * window.innerWidth,
+    y: Math.random() * window.innerHeight,
+    r: Math.random() * 1.4 + .2,
+    a: Math.random() * 6.28
+  }));
+}
+
+function draw() {
+  ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+  stars.forEach(star => {
+    const opacity = .2 + (Math.sin(star.a) + 1) * .35;
+
+    ctx.beginPath();
+    ctx.arc(star.x, star.y, star.r, 0, Math.PI * 2);
+
+    ctx.fillStyle = `rgba(235,220,255,${opacity})`;
+    ctx.fill();
+
+    star.a += .012;
+  });
+
+  requestAnimationFrame(draw);
+}
+
+window.addEventListener('resize', resize);
+
+resize();
+draw();
+
+// CHECK MUSIC FILE
+bgMusic.addEventListener('error', () => {
+  musicStatus.textContent = 'Could not find Thodi Der.mp3 ♡';
+});
+
+bgMusic.addEventListener('playing', () => {
+  musicStatus.textContent = 'Playing a little melody for you ♡';
+});
+</script>
+
+
+</body>
+</html>
